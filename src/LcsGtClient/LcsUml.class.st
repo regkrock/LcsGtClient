@@ -6,7 +6,7 @@ Class {
 	#tag : 'Core'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'private' }
 LcsUml >> _associationArrowStencilWithLabel: anAssociation [
 	| line |
 	line := BlParabollaArcElement new
@@ -35,7 +35,7 @@ LcsUml >> _associationArrowStencilWithLabel: anAssociation [
 	^ line
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'private' }
 LcsUml >> _associationArrowStencilWithLabel: anAssociationName factor: aFactor [
 	| line |
 	line := BlParabollaArcElement new
@@ -64,7 +64,7 @@ LcsUml >> _associationArrowStencilWithLabel: anAssociationName factor: aFactor [
 	^ line
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'examples' }
 LcsUml >> applicationEnvironmentClassHierarchyDiagram [
 	<gtExample>
 	| classes |
@@ -82,7 +82,7 @@ LcsUml >> applicationEnvironmentClassHierarchyDiagram [
 		 	yourself)
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'examples' }
 LcsUml >> applicationEnvironmentInstanceDiagram [
 	<gtExample>
 	| positions associations classes m |
@@ -119,17 +119,33 @@ LcsUml >> applicationEnvironmentInstanceDiagram [
 	^ m
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'private' }
 LcsUml >> associationArrowStencilWithLabel: anAssociation [
 	^ [ :class | self _associationArrowStencilWithLabel: anAssociation ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'private' }
 LcsUml >> associationColor [
 	^ Color orange alpha: 0.4
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'examples' }
+LcsUml >> componentAndComponentAttributesRelationships [
+	<gtExample>
+	| associations classes m |
+	classes := OrderedCollection new add:LuiComponent; add: LuiComponentAttributes; add: LuiComponentAttribute; yourself.
+	associations := 
+		OrderedCollection new
+			add: LuiComponent -> {{'1:1'. LuiComponentAttributes}};
+			add: LuiComponentAttributes -> {{'0:m'. LuiComponentAttribute}};
+			yourself.
+	m := LcsUmlClassDiagram new
+			classHierarchyFor: classes
+			withAssociationsAndLabels: associations.
+	^ m
+]
+
+{ #category : 'private' }
 LcsUml >> exampleProposedClassesModel [
 	<gtExample>
 	| model |
@@ -146,31 +162,31 @@ LcsUml >> exampleProposedClassesModel [
 	^ model
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'private' }
 LcsUml >> fromUmlModel: aUmlModel populate: mondrianModel [
 	aUmlModel do: [ :eachClassModel | 
 		self populate: mondrianModel from: eachClassModel ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'private' }
 LcsUml >> labelFontSize [
 	^ 12
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'private' }
 LcsUml >> populate: mondrianModel from: aClassModel [
 	^ aClassModel associations do: [ :eachAssociation | 
 			self populateEdgesIn: mondrianModel from: aClassModel association: eachAssociation ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'private' }
 LcsUml >> populateEdgesIn: mondrianModel from: aClassModel association: anAssociation [
 	^ mondrianModel edges
 		stencil: (self associationArrowStencilWithLabel: anAssociation);
 		connectFrom: [ :each | aClassModel ] to: [ :each | anAssociation toClassModel ]
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'private' }
 LcsUml >> proposedUmlHeirarchyModelFor: aUmlModel [
 	| m |
 	m := GtMondrian new.
@@ -200,7 +216,7 @@ LcsUml >> proposedUmlHeirarchyModelFor: aUmlModel [
 	^ m
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'private' }
 LcsUml >> proposedUmlModelFor: aUmlModel [
 	| mondrianModel |
 	mondrianModel := self proposedUmlHeirarchyModelFor: aUmlModel.
@@ -212,7 +228,7 @@ LcsUml >> proposedUmlModelFor: aUmlModel [
 	^ mondrianModel
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'examples' }
 LcsUml >> umlForExistingAndProposedClasses [
 	<gtExample>
 	| classesModel |
@@ -221,7 +237,7 @@ LcsUml >> umlForExistingAndProposedClasses [
 	^ self proposedUmlModelFor: classesModel
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'examples' }
 LcsUml >> umlForExistingAndProposedClassesWithAssociations [
 	<gtExample>
 	| classesModel classModel |
