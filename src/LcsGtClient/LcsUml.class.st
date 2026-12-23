@@ -145,6 +145,22 @@ LcsUml >> componentAndComponentAttributesRelationships [
 	^ m
 ]
 
+{ #category : 'examples' }
+LcsUml >> decorationAndComponentDecorationsRelationships [
+	<gtExample>
+	| associations classes m |
+	classes := OrderedCollection new add:LuiComponent; add: LuiComponentDecorations; add: LuiComponentDecoration; yourself.
+	associations := 
+		OrderedCollection new
+			add: LuiComponent -> {{'1:1'. LuiComponentDecorations}};
+			add: LuiComponentDecorations -> {{'0:m'. LuiComponentDecoration}};
+			yourself.
+	m := LcsUmlClassDiagram new
+			classHierarchyFor: classes
+			withAssociationsAndLabels: associations.
+	^ m
+]
+
 { #category : 'private' }
 LcsUml >> exampleProposedClassesModel [
 	<gtExample>
